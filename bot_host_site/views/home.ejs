@@ -1,0 +1,4 @@
+<%- include('partials_header',{s}) %>
+<section class="hero"><div><h1><%= s.bannerText %></h1><p>Upload do bot em ZIP, detecção automática de token, planos personalizados e painel admin completo.</p><a class="btn" href="/register">Criar conta grátis</a></div></section>
+<section class="cards"><% plans.forEach(p=>{ %><div class="card"><h2><%= p.name %></h2><h3>R$ <%= Number(p.price).toFixed(2) %></h3><p><b><%= p.max_bots>=999?'Ilimitados':p.max_bots %></b> bots</p><p>RAM: <%= p.ram %></p><p>Upload: <%= p.upload_mb %> MB</p><ul><% p.features.split(';').forEach(f=>{ %><li><%= f %></li><% }) %></ul></div><% }) %></section>
+<%- include('partials_footer',{s}) %>
